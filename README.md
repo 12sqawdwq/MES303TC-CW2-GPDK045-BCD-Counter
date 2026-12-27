@@ -104,12 +104,21 @@ All design rules, pin definitions, testbench parameters, and power integration f
 
 ## 5. Repository Structure & Complete Reproducibility
 
+This repository contains the **entire Assignment 2 codebase** across all tasks—both the **Cadence Virtuoso/Spectre/PVS/Quantus server-side flow** ([cadence/](cadence/README.md)) and the **local analytical, verification, plotting, and LaTeX report pipeline**:
+
 ```text
 MES303TC-CW2-GPDK045-BCD-Counter/
 ├── README.md                  # Project showcase, setup, conventions & reproducibility guide
 ├── gpdk045.md                 # GPDK045 v6.0 kit parameters, threshold voltages & baseline probe
 ├── conventions.md             # Standard-cell geometry, pinout & simulation bench specification
 ├── check_gpdk045.il           # Virtuoso OA/PDK verification SKILL script
+├── cadence/                   # Complete Cadence server-side EDA codebase (73 files; see cadence/README.md)
+│   ├── env/                   #   Environment, CDL netlist, PVS DRC/LVS, Quantus PEX & Wp sweep runners
+│   ├── schematics/            #   Virtuoso SKILL schematic & symbol builders (INV..BCD + testbenches)
+│   ├── layouts/               #   Parametric Python layout engine (genlay.py, lay6/9/12/28.py) + generated/*.il
+│   ├── simulation/            #   Spectre characterization & pre/post-layout drivers (Task 0, 1, 2, 3)
+│   ├── verification/          #   13 deep electrical/physical Spectre checks (leakage, window, caps, VTC)
+│   └── viva/                  #   ViVA waveform plotting & Virtuoso capture SKILL scripts
 ├── task1_theory.py            # Task 1 sizing, RC delay, slew, power & buffer taper model
 ├── task2_theory.py            # Task 2 NAND2, PTD & JKFF logical-effort timing model
 ├── task3_bcd.py               # Task 3 16-state BCD verification, recovery & critical path
@@ -117,7 +126,6 @@ MES303TC-CW2-GPDK045-BCD-Counter/
 ├── power_breakdown.py         # Three-part power decomposition & plotting script
 ├── compare.py                 # Generic Theory / Schematic / Post-layout bar-chart utility
 ├── spectre27.py / verify27.py # Deep verification sweep & assertion/plotting scripts
-├── lay28.py / sim28.py        # 4-Row Bit-Slice Virtuoso layout generator & Spectre bench
 ├── make_nature_figs.py        # Multi-panel summary & cross-hierarchy waveform figures
 ├── make_pareto_fig.py         # Energy-delay Pareto frontier figure generator
 ├── report.tex                 # Main LaTeX report source (24 main pages, <= 30 A4 limit)
